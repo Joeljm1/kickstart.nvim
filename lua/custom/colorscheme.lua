@@ -3,14 +3,16 @@ SelectedColor = Options[1] -- minimal
 
 function Mycolor()
   local palette = {
-    ["yellow"] = "#F6C177",
+    yellow = "#F6C177",
     -- ['red'] = '#EB6F92',
-    ["red"] = "#FF0000",
-    ["blue"] = "#9CCFD8",
-    ["text_dark"] = "#777777",
-    ["purple"] = "#C4A7E7",
-    ["teal"] = "#56949F",
-    ["green"] = "#98C379",
+    red = "#FF0000",
+    blue = "#9CCFD8",
+    text_dark = "#777777",
+    purple = "#C4A7E7",
+    teal = "#56949F",
+    green = "#98C379",
+    black = "#000000",
+    white = "#FFFFFF",
   }
 
   -- stylua: ignore start
@@ -25,7 +27,7 @@ function Mycolor()
   vim.api.nvim_set_hl(0, "StatusLine",  { bg = "#111111"            })
   vim.api.nvim_set_hl(0, "StatusLine",  { bg = "#111111"            })
   vim.api.nvim_set_hl(0, "TODO",        { fg = palette["red"]       })
-  vim.api.nvim_set_hl(0, "YankSystemClipboard", { bg = "#0000FF", fg = "#000000" })
+  vim.api.nvim_set_hl(0, "YankSystemClipboard", { bg = "#0000FF", fg = palette["white"] })
 
   --RendeerMarkdown
   -- vim.api.nvim_set_hl(0, "RenderMarkdownH1Bg", { bg = "#333333", fg = palette["blue"] })
@@ -76,6 +78,9 @@ function Mycolor()
   -- Focused / Selected hunks (slightly highlighted)
   vim.api.nvim_set_hl(0, "NeogitDiffDeleteHighlight", { bg = "#4A0F11" })
   vim.api.nvim_set_hl(0, "NeogitDiffAddHighlight",    { bg = "#163D21" })
+  vim.api.nvim_set_hl(0, "NeogitDiffAddCursor", { bg = palette["black"],fg=palette["white"] })
+  vim.api.nvim_set_hl(0, "NeogitDiffDeleteCursor", { bg = palette["black"],
+    fg = palette["white"] })
 
   -- Context lines & hunk headers
   vim.api.nvim_set_hl(0, "NeogitDiffContext",          { bg = "NONE" })
@@ -87,7 +92,7 @@ function Mycolor()
   vim.api.nvim_set_hl(0, "DiffDelete", { bg = "#370808", fg = "#5A2020" })
   vim.api.nvim_set_hl(0, "DiffAdd",    { bg = "#0F2E18" })
   vim.api.nvim_set_hl(0, "DiffChange", { bg = "#142534" })
-  vim.api.nvim_set_hl(0, "DiffText",   { bg = "#FABD2F",fg="#000000" })
+  vim.api.nvim_set_hl(0, "DiffText",   { bg = "#FABD2F",fg=palette["white"] })
   vim.api.nvim_set_hl(0, "rustCommentLineDoc",          { link = "Comment" })
   vim.wo.fillchars = 'eob: '
 end

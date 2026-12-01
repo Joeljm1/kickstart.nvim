@@ -1,68 +1,295 @@
 -- vim.api.nvim_open_win;
 
+-- ChangeTheme = function()
+--   local height = vim.api.nvim_win_get_height(0)
+--   local width = vim.api.nvim_win_get_width(0)
+--   local buf = vim.api.nvim_create_buf(false, true)
+--
+--   vim.api.nvim_buf_set_lines(buf, 0, -1, false, Options)
+--   vim.api.nvim_set_option_value("modifiable", false, { buf = buf })
+--   -- vim.api.nvim_set_option_value('readonly', true, { buf = buf })
+--
+--   local win = vim.api.nvim_open_win(buf, true, {
+--     relative = "win",
+--     row = math.floor(height / 3),
+--     col = math.floor(width / 3),
+--     width = math.floor(width / 3),
+--     height = math.floor(height / 3),
+--     border = "single",
+--     anchor = "NW",
+--     style = "minimal",
+--   })
+--
+--   vim.keymap.set("n", "<CR>", function()
+--     -- 1. Get the line text under the cursor
+--     local choice = vim.api.nvim_get_current_line()
+--
+--     -- 2. Close the window
+--     vim.api.nvim_win_close(win, true)
+--
+--     -- 3. Do something with the choice
+--     print("You selected: " .. choice)
+--     LoadTheme(choice)
+--   end, { buffer = buf, noremap = true, silent = true })
+--
+--   -- vim.keymap.set('n', 'w', function()
+--   --   -- 1. Get the line text under the cursor
+--   --   local choice = vim.api.nvim_get_current_line()
+--   --
+--   --   table.insert(options, 'Hello')
+--   --   vim.api.nvim_set_option_value('modifiable', true, { buf = buf })
+--   --   vim.api.nvim_buf_set_lines(buf, 0, -1, false, options)
+--   --   vim.api.nvim_set_option_value('modifiable', false, { buf = buf })
+--   -- end, { buffer = buf, noremap = true, silent = true })
+--
+--   -- Extra: Map 'q' or 'Esc' to close the menu without choosing
+--   local close_keys = { "q", "<Esc>" }
+--   for _, key in ipairs(close_keys) do
+--     vim.keymap.set("n", key, "<cmd>close<CR>", { buffer = buf, silent = true })
+--   end
+--   vim.api.nvim_set_option_value("cursorline", true, { win = win })
+--
+--   -- vim.api.nvim_set_option_value('winhl', 'Normal:MyHighlight', { win = win })
+--   vim.api.nvim_create_autocmd("VimResized", {
+--     callback = function()
+--       if win and vim.api.nvim_win_is_valid(win) then
+--         vim.api.nvim_win_set_config(win, {
+--           relative = "editor",
+--           row = math.floor(vim.o.lines / 3),
+--           col = math.floor(vim.o.columns / 3),
+--           width = math.floor(vim.o.columns / 3),
+--           height = math.floor(vim.o.lines / 3),
+--         })
+--       end
+--     end,
+--   })
+-- end
+
 ChangeTheme = function()
-  local height = vim.api.nvim_win_get_height(0)
-  local width = vim.api.nvim_win_get_width(0)
-  local buf = vim.api.nvim_create_buf(false, true)
+  local total_w = vim.o.columns
+  local total_h = vim.o.lines
 
-  vim.api.nvim_buf_set_lines(buf, 0, -1, false, Options)
-  vim.api.nvim_set_option_value("modifiable", false, { buf = buf })
-  -- vim.api.nvim_set_option_value('readonly', true, { buf = buf })
+  local width = math.floor(total_w * 0.4)
+  local height = 10
+  local start_row = math.floor((total_h - height) / 2)
+  local start_col = math.floor((total_w - width) / 2)
 
-  local win = vim.api.nvim_open_win(buf, true, {
-    relative = "win",
-    row = math.floor(height / 3),
-    col = math.floor(width / 3),
-    width = math.floor(width / 3),
-    height = math.floor(height / 3),
-    border = "single",
-    anchor = "NW",
+  -- =========================
+  -- 1. Create Results Buffer & Window (Bottom)
+  -- =========================
+  local res_buf = vim.api.nvim_create_buf(false, true)
+  local filtered_options = vim.deepcopy(Options)
+  vim.api.nvim_buf_set_lines(res_buf, 0, -1, false, filtered_options)
+  vim.api.nvim_set_option_value("modifiable", false, { buf = res_buf })
+
+  local res_win = vim.api.nvim_open_win(res_buf, false, {
+    relative = "editor",
+    row = start_row + 3,
+    col = start_col,
+    width = width,
+    height = height,
+    border = "rounded",
+    style = "minimal",
+  })
+  vim.api.nvim_set_option_value("cursorline", true, { win = res_win })
+
+  -- =========================
+  -- 2. Create Prompt Buffer & Window (Top Search Bar)
+  -- =========================
+  local prompt_buf = vim.api.nvim_create_buf(false, true)
+  local prompt_win = vim.api.nvim_open_win(prompt_buf, true, {
+    relative = "editor",
+    row = start_row,
+    col = start_col,
+    width = width,
+    height = 1,
+    border = "rounded",
+    title = " Search Theme ",
+    title_pos = "center",
     style = "minimal",
   })
 
-  vim.keymap.set("n", "<CR>", function()
-    -- 1. Get the line text under the cursor
-    local choice = vim.api.nvim_get_current_line()
-
-    -- 2. Close the window
-    vim.api.nvim_win_close(win, true)
-
-    -- 3. Do something with the choice
-    print("You selected: " .. choice)
-    LoadTheme(choice)
-  end, { buffer = buf, noremap = true, silent = true })
-
-  -- vim.keymap.set('n', 'w', function()
-  --   -- 1. Get the line text under the cursor
-  --   local choice = vim.api.nvim_get_current_line()
-  --
-  --   table.insert(options, 'Hello')
-  --   vim.api.nvim_set_option_value('modifiable', true, { buf = buf })
-  --   vim.api.nvim_buf_set_lines(buf, 0, -1, false, options)
-  --   vim.api.nvim_set_option_value('modifiable', false, { buf = buf })
-  -- end, { buffer = buf, noremap = true, silent = true })
-
-  -- Extra: Map 'q' or 'Esc' to close the menu without choosing
-  local close_keys = { "q", "<Esc>" }
-  for _, key in ipairs(close_keys) do
-    vim.keymap.set("n", key, "<cmd>close<CR>", { buffer = buf, silent = true })
-  end
-  vim.api.nvim_set_option_value("cursorline", true, { win = win })
-
-  -- vim.api.nvim_set_option_value('winhl', 'Normal:MyHighlight', { win = win })
-  vim.api.nvim_create_autocmd("VimResized", {
+  -- Start in insert mode inside search bar
+  vim.cmd("startinsert!")
+  -- =========================
+  -- Window Resize Handler
+  -- =========================
+  local resize_autocmd = vim.api.nvim_create_autocmd("VimResized", {
     callback = function()
-      if win and vim.api.nvim_win_is_valid(win) then
-        vim.api.nvim_win_set_config(win, {
+      local new_total_w = vim.o.columns
+      local new_total_h = vim.o.lines
+      local new_w = math.floor(new_total_w * 0.4)
+      local new_start_row = math.floor((new_total_h - height) / 2)
+      local new_start_col = math.floor((new_total_w - new_w) / 2)
+
+      if prompt_win and vim.api.nvim_win_is_valid(prompt_win) then
+        vim.api.nvim_win_set_config(prompt_win, {
           relative = "editor",
-          row = math.floor(vim.o.lines / 3),
-          col = math.floor(vim.o.columns / 3),
-          width = math.floor(vim.o.columns / 3),
-          height = math.floor(vim.o.lines / 3),
+          row = new_start_row,
+          col = new_start_col,
+          width = new_w,
+          height = 1,
+        })
+      end
+
+      if res_win and vim.api.nvim_win_is_valid(res_win) then
+        vim.api.nvim_win_set_config(res_win, {
+          relative = "editor",
+          row = new_start_row + 3,
+          col = new_start_col,
+          width = new_w,
+          height = height,
         })
       end
     end,
   })
+
+  -- Helper to close both windows safely
+  local function close_all()
+    vim.cmd("stopinsert")
+    pcall(vim.api.nvim_del_autocmd, resize_autocmd)
+    if vim.api.nvim_win_is_valid(prompt_win) then
+      vim.api.nvim_win_close(prompt_win, true)
+    end
+    if vim.api.nvim_win_is_valid(res_win) then
+      vim.api.nvim_win_close(res_win, true)
+    end
+  end
+
+  -- Cursor mover helper
+  local function move_cursor(delta)
+    if #filtered_options == 0 then
+      return
+    end
+    local cursor = vim.api.nvim_win_get_cursor(res_win)
+    local new_line = math.max(1, math.min(#filtered_options, cursor[1] + delta))
+    vim.api.nvim_win_set_cursor(res_win, { new_line, 0 })
+  end
+
+  -- Select current item helper
+  local function select_current()
+    if #filtered_options == 0 then
+      close_all()
+      return
+    end
+
+    local cursor = vim.api.nvim_win_get_cursor(res_win)
+    local choice = filtered_options[cursor[1]]
+    close_all()
+
+    if choice then
+      print("You selected: " .. choice)
+      LoadTheme(choice)
+    end
+  end
+
+  -- =========================
+  -- 3. Live Filtering on Type
+  -- =========================
+  vim.api.nvim_buf_attach(prompt_buf, false, {
+    on_lines = function()
+      vim.schedule(function()
+        if not vim.api.nvim_buf_is_valid(prompt_buf) or not vim.api.nvim_buf_is_valid(res_buf) then
+          return
+        end
+
+        local query = vim.api.nvim_buf_get_lines(prompt_buf, 0, 1, false)[1] or ""
+        query = query:lower()
+
+        filtered_options = {}
+        for _, opt in ipairs(Options) do
+          if opt:lower():find(query, 1, true) then
+            table.insert(filtered_options, opt)
+          end
+        end
+
+        vim.api.nvim_set_option_value("modifiable", true, { buf = res_buf })
+        vim.api.nvim_buf_set_lines(res_buf, 0, -1, false, filtered_options)
+        vim.api.nvim_set_option_value("modifiable", false, { buf = res_buf })
+
+        if #filtered_options > 0 and vim.api.nvim_win_is_valid(res_win) then
+          vim.api.nvim_win_set_cursor(res_win, { 1, 0 })
+        end
+      end)
+    end,
+  })
+  -- =========================
+  -- 4. Keymaps for Prompt Buffer
+  -- =========================
+  local function map_prompt(mode, lhs, rhs)
+    vim.keymap.set(mode, lhs, rhs, { buffer = prompt_buf, silent = true, noremap = true })
+  end
+
+  -- Move list while in Insert mode
+  map_prompt("i", "<C-j>", function()
+    move_cursor(1)
+  end)
+  map_prompt("i", "<C-k>", function()
+    move_cursor(-1)
+  end)
+  map_prompt("i", "<Down>", function()
+    move_cursor(1)
+  end)
+  map_prompt("i", "<Up>", function()
+    move_cursor(-1)
+  end)
+
+  -- Move list while in Normal mode (j / k / arrows)
+  map_prompt("n", "j", function()
+    move_cursor(1)
+  end)
+  map_prompt("n", "k", function()
+    move_cursor(-1)
+  end)
+  map_prompt("n", "<Down>", function()
+    move_cursor(1)
+  end)
+  map_prompt("n", "<Up>", function()
+    move_cursor(-1)
+  end)
+
+  -- Press 'i' or 'a' in Normal mode to resume typing
+  map_prompt("n", "i", "<cmd>startinsert!<CR>")
+  map_prompt("n", "a", "<cmd>startinsert!<CR>")
+
+  -- Press <Tab> to toggle focus into the results window directly
+  map_prompt("n", "<Tab>", function()
+    if vim.api.nvim_win_is_valid(res_win) then
+      vim.api.nvim_set_current_win(res_win)
+    end
+  end)
+
+  -- Select
+  map_prompt({ "i", "n" }, "<CR>", select_current)
+
+  -- Quit from Prompt
+  map_prompt("n", "q", close_all)
+  map_prompt("n", "<Esc>", close_all)
+  map_prompt("i", "<C-c>", close_all)
+
+  -- =========================
+  -- 5. Keymaps for Results Buffer (if focused)
+  -- =========================
+  local function map_res(mode, lhs, rhs)
+    vim.keymap.set(mode, lhs, rhs, { buffer = res_buf, silent = true, noremap = true })
+  end
+
+  map_res("n", "j", function()
+    move_cursor(1)
+  end)
+  map_res("n", "k", function()
+    move_cursor(-1)
+  end)
+  map_res("n", "<CR>", select_current)
+  map_res("n", "q", close_all)
+  map_res("n", "<Esc>", close_all)
+  -- Jump back up to search bar
+  map_res("n", "i", function()
+    if vim.api.nvim_win_is_valid(prompt_win) then
+      vim.api.nvim_set_current_win(prompt_win)
+      vim.cmd("startinsert!")
+    end
+  end)
 end
 
 vim.keymap.set("n", "<leader>tt", ChangeTheme, { desc = "Change theme" })
