@@ -31,6 +31,8 @@ local lang = {
   "cmake",
   "latex",
   "yaml",
+  "typescript",
+  "javascript",
 }
 
 require("nvim-treesitter").install(lang)

@@ -6,6 +6,12 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   command = "set filetype=scala",
 })
 
+-- clear multcursor
+vim.api.nvim_create_user_command("ClearMulticursor", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear multicursors in the current buffer" })
+
 --- Below is code to chose quicklist or loclist when traversing with alt+j/k
 --- it is based on which one was last opened
 

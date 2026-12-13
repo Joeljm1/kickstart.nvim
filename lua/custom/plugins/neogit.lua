@@ -23,6 +23,7 @@ return {
       },
       graph_style = "kitty",
       diff_viewer = "codediff",
+      -- diff_viewer = "diffview",
     },
   },
 }

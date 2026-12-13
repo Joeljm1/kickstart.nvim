@@ -201,10 +201,10 @@ vim.keymap.set("n", "<leader>Q", vim.diagnostic.setqflist, { desc = "Open diagno
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- TIP: Disable arrow keys in normal mode
-vim.keymap.set("n", "<left>", '<cmd>echo "Use h to move!!"<CR>') --my changes
-vim.keymap.set("n", "<right>", '<cmd>echo "Use l to move!!"<CR>') --my changes
-vim.keymap.set("n", "<up>", '<cmd>echo "Use k to move!!"<CR>') --my changes
-vim.keymap.set("n", "<down>", '<cmd>echo "Use j to move!!"<CR>') --my changes
+-- vim.keymap.set("n", "<left>", '<cmd>echo "Use h to move!!"<CR>') --my changes
+-- vim.keymap.set("n", "<right>", '<cmd>echo "Use l to move!!"<CR>') --my changes
+-- vim.keymap.set("n", "<up>", '<cmd>echo "Use k to move!!"<CR>') --my changes
+-- vim.keymap.set("n", "<down>", '<cmd>echo "Use j to move!!"<CR>') --my changes
 
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode with jk" }) --my changes
 vim.keymap.set("i", "kj", "<Esc>", { desc = "Exit insert mode with kj" })
@@ -237,12 +237,12 @@ vim.keymap.set("n", "H", "<cmd>tabprev<CR>", { desc = "prev tab" })
 
 -- Highlight when yanking (copying) text
 --  Try it with `yap` in normal mode
---  See `:help vim.hl.on_yank()`
+--  See `:help vim.hl.hl_op()`
 vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight when yanking (copying) text",
   group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 

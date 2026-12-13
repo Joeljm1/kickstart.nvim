@@ -20,6 +20,11 @@ vim.lsp.enable("hls")
 
 vim.lsp.enable("metals")
 
+vim.lsp.config("qmlls", {
+  cmd = { "/usr/lib/qt6/bin/qmlls", "-E" },
+})
+vim.lsp.enable("qmlls")
+
 -- would this be a virus ?? i hope  not
 vim.filetype.add({ extension = { jai = "jai" } })
 vim.lsp.config("jailsp", {
